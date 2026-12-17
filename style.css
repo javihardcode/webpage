@@ -1,0 +1,193 @@
+/* ==========================================================
+   Site stylesheet
+   Change --accent to recolour the whole site.
+   ========================================================== */
+:root {
+  --accent: #1f3a5f;        /* top bar, headings, links */
+  --accent-soft: #e8eef5;   /* photo placeholder, subtle fills */
+  --text: #1e2328;
+  --muted: #5b6470;
+  --rule: #dfe3e8;
+  --bg: #ffffff;
+  --max: 1100px;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--text);
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+a { color: var(--accent); text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
+
+/* ---------- Top bar ---------- */
+.topbar { background: var(--accent); }
+.topbar .inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  justify-content: flex-end;
+}
+.topnav { display: flex; gap: 4px; }
+.topnav a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 15px;
+  padding: 14px 12px;
+  opacity: .85;
+}
+.topnav a:hover { opacity: 1; }
+.topnav a[aria-current="page"] {
+  opacity: 1;
+  font-weight: 600;
+  box-shadow: inset 0 -3px 0 #fff;
+}
+
+/* ---------- Layout ---------- */
+.layout {
+  flex: 1;
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 40px 24px 56px;
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 48px;
+  align-items: start;
+}
+.layout.single { grid-template-columns: 1fr; max-width: 860px; }
+
+/* ---------- Sidebar ---------- */
+.photo {
+  position: relative;
+  width: 280px;
+  height: 350px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--accent-soft);
+  display: grid;
+  place-items: center;
+}
+.photo span {          /* initials shown if no photo.jpg */
+  font-size: 64px;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 2px;
+}
+.photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.side-links {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+  font-size: 14.5px;
+}
+.side-links li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 0;
+  color: var(--muted);
+}
+.side-links svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Content ---------- */
+.page-head {
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 14px;
+  margin-bottom: 24px;
+}
+.page-name {
+  margin: 0;
+  font-size: 34px;
+  line-height: 1.2;
+  font-weight: 650;
+  color: var(--accent);
+}
+.role { margin: 6px 0 0; color: var(--muted); }
+
+h2 {
+  font-size: 21px;
+  color: var(--accent);
+  margin: 40px 0 14px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--rule);
+}
+h2:first-of-type { margin-top: 8px; }
+
+/* ---------- Papers ---------- */
+.paper { margin: 0 0 26px; }
+.paper-title { font-weight: 600; font-size: 17px; margin: 0; }
+.paper-meta { margin: 2px 0 0; color: var(--muted); font-size: 15px; }
+.paper-links { margin: 6px 0 0; font-size: 14.5px; }
+.paper-links a { margin-right: 14px; }
+
+details.abstract { margin-top: 6px; font-size: 15px; }
+details.abstract summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-size: 14.5px;
+  width: fit-content;
+}
+details.abstract p {
+  margin: 8px 0 0;
+  padding-left: 14px;
+  border-left: 3px solid var(--accent-soft);
+  color: #333a42;
+}
+
+/* ---------- CV ---------- */
+.cv-row {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+.cv-row .when { color: var(--muted); font-size: 15px; }
+.cv-row p { margin: 0; }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  max-width: var(--max);
+  width: 100%;
+  margin: 0 auto;
+  padding: 18px 24px 28px;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 760px) {
+  .layout { grid-template-columns: 1fr; gap: 28px; padding-top: 28px; }
+  .photo { width: 200px; height: 250px; }
+  .page-name { font-size: 28px; }
+  .topbar .inner { justify-content: center; }
+  .cv-row { grid-template-columns: 1fr; gap: 0; }
+}
