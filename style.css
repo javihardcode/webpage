@@ -169,6 +169,8 @@ details.abstract p {
 }
 
 /* ---------- CV ---------- */
+.muted { color: var(--muted); }
+.content p .journal { color: #000; font-weight: 600; }
 .cv-row {
   display: grid;
   grid-template-columns: 130px 1fr;
