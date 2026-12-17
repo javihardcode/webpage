@@ -175,7 +175,7 @@ details.abstract p {
   gap: 16px;
   margin-bottom: 12px;
 }
-.cv-row .when { color: var(--muted); font-size: 15px; }
+.cv-row .when { color: var(--muted); font-size: 16px; padding-top: 1px; }
 .cv-row p { margin: 0; }
 
 /* ---------- Footer ---------- */
