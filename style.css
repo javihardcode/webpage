@@ -39,17 +39,8 @@ a:hover { text-decoration-thickness: 2px; }
   margin: 0 auto;
   padding: 0 24px;
   display: flex;
-  justify-content: space-between;
-  align-items: center;
+  justify-content: flex-end;
 }
-.brand {
-  display: flex;
-  align-items: center;
-  background: #fff;
-  border-radius: 4px;
-  padding: 2px 8px;
-}
-.brand img { height: 34px; width: auto; display: block; }
 .topnav { display: flex; gap: 4px; }
 .topnav a {
   color: #fff;
@@ -203,6 +194,6 @@ details.abstract p {
   .layout .sidebar { order: 0; }
   .photo { width: 200px; height: 250px; }
   .page-name { font-size: 28px; }
-  .brand img { height: 20px; }
+  .topbar .inner { justify-content: center; }
   .cv-row { grid-template-columns: 1fr; gap: 0; }
 }
